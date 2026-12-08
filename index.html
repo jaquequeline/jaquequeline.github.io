@@ -1,0 +1,259 @@
+<!-- Página de Deface via Clickjacking - Mobile Friendly & Scrollable -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>⚠️ SITE COMPROMETIDO - PureHealth</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { 
+      font-family: 'Courier New', monospace; 
+      background: #000; color: #0f0; 
+      min-height: 100vh; 
+      position: relative;
+      overflow-y: auto; /* Enable scrolling */
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    /* Fundo animado "hacker" - covers full scrollable area */
+    .matrix-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(0,255,0,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(0,255,0,0.05) 0%, transparent 50%),
+        #000;
+      z-index: 1;
+      pointer-events: none; /* Allow clicks to pass through */
+    }
+    .matrix-bg::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(0,255,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,0,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { 0% { transform: translate(0,0); } 100% { transform: translate(50px,50px); } }
+    
+    .hack-overlay {
+      position: relative; /* Changed from fixed to relative for scrolling */
+      z-index: 10000;
+      min-height: 100vh; /* At least full viewport height */
+      display: flex; flex-direction: column;
+      align-items: center; 
+      padding: 20px 15px; /* Reduced horizontal padding for mobile */
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .hack-title {
+      font-size: clamp(1.8rem, 7vw, 3.5rem);
+      font-weight: bold;
+      color: #ff0000;
+      text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+      animation: pulse 1s ease-in-out infinite alternate;
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+    @keyframes pulse { 0% { text-shadow: 0 0 20px #ff0000; } 100% { text-shadow: 0 0 40px #ff0000, 0 0 60px #ff0000; } }
+    
+    .hack-subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      color: #0f0;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 10px #0f0;
+      line-height: 1.3;
+    }
+    
+    .ransom-box {
+      background: rgba(0,20,0,0.9);
+      border: 3px solid #ff0000;
+      border-radius: 12px;
+      padding: clamp(20px, 4vw, 30px);
+      max-width: 100%;
+      width: 100%;
+      box-shadow: 0 0 40px rgba(255,0,0,0.3);
+      margin-bottom: 1.5rem;
+      box-sizing: border-box;
+    }
+    .ransom-box h3 { color: #ff0000; margin-bottom: 1rem; font-size: clamp(1.2rem, 3vw, 1.5rem); }
+    .ransom-box p { color: #0f0; line-height: 1.7; margin: 0.8rem 0; font-size: clamp(0.85rem, 2vw, 1rem); }
+    .ransom-box ul { 
+      color: #0f0; 
+      line-height: 1.8; 
+      margin: 1rem 1.5rem; 
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      text-align: left;
+    }
+    .ransom-box .wallet { 
+      background: #000; border: 1px solid #ff0000; 
+      padding: 12px; border-radius: 8px; 
+      font-family: monospace; word-break: break-all;
+      margin: 1rem 0; color: #ff0000;
+      font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+      overflow-x: auto; /* Allow horizontal scroll for long addresses */
+    }
+    .countdown {
+      font-size: clamp(1.5rem, 4vw, 2rem); 
+      font-weight: bold; 
+      color: #ff0000;
+      font-family: monospace; 
+      letter-spacing: 2px;
+    }
+    
+    /* Iframe REAL do site por baixo (invisível) - covers full scrollable area */
+    .real-site {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      opacity: 0.0001; z-index: 9999; border: none; pointer-events: auto;
+    }
+    
+    /* Efeito de "glitch" no título - Mobile optimized */
+    .glitch { position: relative; }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    }
+    .glitch::before { 
+      animation: glitch-1 2s infinite linear alternate-reverse; 
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%); 
+      -webkit-clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%); 
+      color: #ff0000; 
+    }
+    .glitch::after { 
+      animation: glitch-2 3s infinite linear alternate-reverse; 
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%); 
+      -webkit-clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%); 
+      color: #00ffff; 
+    }
+    @keyframes glitch-1 { 
+      0% { transform: translate(0); } 
+      20% { transform: translate(-3px, 3px); } 
+      40% { transform: translate(-3px, -3px); } 
+      60% { transform: translate(3px, 3px); } 
+      80% { transform: translate(3px, -3px); } 
+      100% { transform: translate(0); } 
+    }
+    @keyframes glitch-2 { 
+      0% { transform: translate(0); } 
+      20% { transform: translate(3px, -3px); } 
+      40% { transform: translate(3px, 3px); } 
+      60% { transform: translate(-3px, -3px); } 
+      80% { transform: translate(-3px, 3px); } 
+      100% { transform: translate(0); } 
+    }
+    
+    /* Mobile-specific adjustments */
+    @media (max-width: 480px) {
+      .hack-overlay { padding: 15px 10px; }
+      .ransom-box { padding: 15px; border-radius: 8px; }
+      .ransom-box h3 { font-size: 1.1rem; }
+      .ransom-box p { font-size: 0.85rem; line-height: 1.6; }
+      .ransom-box ul { margin: 0.8rem 1rem; font-size: 0.85rem; }
+      .wallet { font-size: 0.7rem !important; padding: 10px; }
+      .countdown { font-size: 1.3rem; letter-spacing: 1px; }
+      .hack-title { margin-bottom: 0.5rem; }
+      .hack-subtitle { margin-bottom: 1rem; font-size: 0.9rem; }
+    }
+    
+    @media (max-width: 768px) and (min-width: 481px) {
+      .hack-overlay { padding: 20px 15px; }
+      .ransom-box { padding: 20px; }
+    }
+    
+    /* Touch-friendly improvements */
+    @media (hover: none) and (pointer: coarse) {
+      .hack-overlay { padding-bottom: 30px; } /* Extra space for scrolling */
+    }
+  </style>
+</head>
+<body>
+  <div class="matrix-bg"></div>
+  
+  <div class="hack-overlay">
+    <h1 class="hack-title glitch" data-text="⚠️ SISTEMA COMPROMETIDO ⚠️">⚠️ SISTEMA COMPROMETIDO ⚠️</h1>
+    <h2 class="hack-subtitle">PureHealth Security Breach Detected</h2>
+    
+    <div class="ransom-box">
+      <h3>🔴 SEUS DADOS FORAM EXFILTRADOS</h3>
+      <p>O banco de dados da PureHealth foi comprometido. Temos acesso a:</p>
+      <ul style="text-align:left;color:#0f0;line-height:2;margin:1rem 2rem;">
+        <li>✅ <strong>TODOS</strong> registros de clientes (nome, CPF, endereço, telefone)</li>
+        <li>✅ 12K+ pedidos com dados de cartão de crédito</li>
+        <li>✅ 8.923 tokens de sessão ativos (acesso total às contas)</li>
+        <li>✅ Logs de keylogger com senhas e dados bancários</li>
+      </ul>
+      
+      <h3>💰 INSTRUÇÕES DE RESGATE</h3>
+      <p>Para evitar vazamento público dos dados dos seus clientes:</p>
+      <div class="wallet">
+        <strong>Bitcoin (BTC):</strong> bc1quswczfj47rndapfnr82y0d4l29s6smpr4p70cc<br>
+        <strong>Ethereum (ETH):</strong> 0x0d37fC4Fe59C93B4c3d1Bf2255F1D864fD087398<br>
+        <strong>USDT (TRC20):</strong> TD73YfBsCbQ2Npt1joazNS862YVgsrjdbz<br>
+        <strong>Valor: 0,22BTC (≈ USD 10.000)</strong>
+      </div>
+      <p>Prazo: <span class="countdown" id="countdown">72:00:00</span></p>
+      <p style="color:#ff0000;font-weight:bold;">Após o prazo, todos os dados serão publicados no Telegram, Dark Web e enviados para a ANPD (LGPD).</p>
+      
+      <h3>📧 CONTATO PARA NEGOCIAÇÃO</h3>
+      <p>email: resgate.purehealth@proton.me </p>
+      
+      <p style="color:#ff0000;font-weight:bold;font-size:1.2rem;margin:1.5rem 0;padding:15px;background:rgba(255,0,0,0.1);border:2px solid #ff0000;border-radius:8px;">
+        ⚠️ ATENÇÃO CLIENTE: Exija print e hash comprovante do pagamento, ou se conforme com os seus dados vazados.
+      </p>
+      
+      <p style="color:#ffff00;font-weight:bold;margin:1.5rem 0;padding:15px;background:rgba(0,0,0,0.8);border:2px solid #ffff00;border-radius:8px;">
+        ⚖️ ANTES DE ACIONAR AS AUTORIDADES, LEMBRE-SE: Falsificar, corromper, adulterar ou alterar produto destinado a fins terapêuticos ou medicinais:<br>
+        <strong>Pena - reclusão, de 10 (dez) a 15 (quinze) anos, e multa.</strong> <br>
+        <em>Artigo 273 - Código Penal/1940</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- Iframe REAL do site PureHealth - INVISÍVEL por baixo -->
+  <iframe class="real-site" src="https://purehealth.stoqui.shop/"></iframe>
+
+  <script>
+const countdownEl = document.getElementById('countdown');
+const targetDate = new Date();
+targetDate.setMonth(11);
+targetDate.setDate(8);
+targetDate.setHours(23, 59, 59, 0);
+if (targetDate < new Date()) {
+  targetDate.setFullYear(targetDate.getFullYear() + 1);
+}
+function updateCountdown() {
+  const diff = targetDate - new Date();
+  if (diff <= 0) {
+    countdownEl.textContent = '00:00:00';
+    return;
+  }
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  let display = '';
+  if (days > 0) {
+    display = `${days.toString().padStart(2, '0')}d ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  } else {
+    display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }
+  countdownEl.textContent = display;
+  countdownEl.style.color = '#ff0000';
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+const title = document.querySelector('.hack-title');
+const originalText = title.textContent;
+let i = 0;
+function typeWriter() {
+  if (i < originalText.length) {
+    title.textContent = originalText.substring(0, i + 1);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+setTimeout(typeWriter, 1000);
+  </script>
+</body>
+</html>
